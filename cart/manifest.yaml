@@ -57,7 +57,7 @@ spec:
         # 2. Readiness Probe ,Readiness checks whether your application is ready to accept traffic.
         readinessProbe:
           httpGet:
-            path: /wrong-health   #health
+            path: /health   #health
             port: 8080
           periodSeconds: 5
           failureThreshold: 3
