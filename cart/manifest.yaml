@@ -65,7 +65,7 @@ spec:
         # 3. Liveness Probe ,Liveness checks whether your application is alive or stuck.
         livenessProbe:
           httpGet:
-            path: /health
+            path: /worng-health #health 
             port: 8080
           periodSeconds: 10 # check app each and evry 10 sec 10*3=300 5 mints check continously for 5 mints 
           failureThreshold: 3    
