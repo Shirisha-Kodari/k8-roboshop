@@ -12,12 +12,12 @@ data:
    MONGO_URL: "mongodb://mongodb:27017/catalogue"
 ---
 apiVersion: apps/v1
-kind: Deployment
+kind: Deployment #Deployment metadata labels do not have to match the Pod labels.
 metadata:
    name: catalogue 
    namespace: roboshop
    # deployment labels
-   labels: 
+   labels: #These are Deployment labels.
      component: catalogue
      project: roboshop
      tier: app
@@ -25,14 +25,14 @@ spec:
   replicas: 1
   # these are the labels replica set use to create  pod replicas, this should match pod labels
   selector:
-     matchLabels:
+     matchLabels:  #Deployment selector labels
         component: catalogue
         project: roboshop
         tier: app
        # this is pod definition
   template:
     metadata:
-       labels: 
+       labels: #Deployment selector → Pod template labels = MUST MATCH
          component: catalogue
          project: roboshop
          tier: app
@@ -54,7 +54,7 @@ metadata:
      project: roboshop
      tier: app
 spec:
-  selector:
+  selector: #Service selector must match the Pod labels
         component: catalogue
         project: roboshop
         tier: app

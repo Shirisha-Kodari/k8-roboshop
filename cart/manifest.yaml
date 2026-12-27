@@ -1,6 +1,6 @@
 apiVersion: v1
 kind: ConfigMap
-metadata:
+metadata:  # this labels used fo identify depoyment object through labels no need match this labels 
   name: cart
   namespace: roboshop
   labels:
@@ -12,9 +12,9 @@ data:
   CATALOGUE_HOST: "catalogue"
   CATALOGUE_PORT: "8080"
 ---
-apiVersion: apps/v1
+apiVersion: apps/v1  # deployment selectors and pod labels should match 
 kind: Deployment
-metadata: 
+metadata: # this labels used fo identify depoyment object through labels no need match this labels 
   name: cart
   namespace: roboshop
   # deployment labels
@@ -44,10 +44,35 @@ spec:
         envFrom:
         - configMapRef:
             name: cart
+
+        
+        # 1. Startup Probe
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 10
+          failureThreshold: 30
+
+        # 2. Readiness Probe
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 5
+          failureThreshold: 3
+
+        # 3. Liveness Probe
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 10 # check app each and evry 10 sec 10*3=300 5 mints check continously for 5 mints 
+          failureThreshold: 3    
 ---
 apiVersion: v1
 kind: Service
-metadata:
+metadata: # this labels used fo identify service object through labels no need match this labels 
   name: cart
   namespace: roboshop
   labels:
@@ -55,11 +80,11 @@ metadata:
     project: roboshop
     tier: app
 spec:
-  selector:
+  selector:  # service selectors labels and  pod labels should match 
     component: cart
     project: roboshop
     tier: app
   ports:
   - protocol: TCP
     port: 8080 # service port
-    targetPort: 8080 # container port
+    targetPort: 8080 # container port or application port 
