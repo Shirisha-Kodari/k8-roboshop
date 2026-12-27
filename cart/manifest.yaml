@@ -46,7 +46,7 @@ spec:
             name: cart
 
         
-        # 1. Startup Probe
+        # 1. Startup Probe ,Startup Probe checks whether the application has completed its startup process.
         startupProbe:
           httpGet:
             path: /health
@@ -54,15 +54,15 @@ spec:
           periodSeconds: 10
           failureThreshold: 30
 
-        # 2. Readiness Probe
+        # 2. Readiness Probe ,Readiness checks whether your application is ready to accept traffic.
         readinessProbe:
           httpGet:
-            path: /health
+            path: /wrong-health   #health
             port: 8080
           periodSeconds: 5
           failureThreshold: 3
 
-        # 3. Liveness Probe
+        # 3. Liveness Probe ,Liveness checks whether your application is alive or stuck.
         livenessProbe:
           httpGet:
             path: /health
